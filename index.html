@@ -1,0 +1,28 @@
+
+const eggDuration = 800;
+
+function getNextChristmas() {
+    const now = new Date();
+    let year = now.getFullYear();
+
+    let christmas = new Date(year, 11, 25, 0, 0, 0);
+
+    if (now >= christmas) {
+        christmas = new Date(year + 1, 11, 25, 0, 0, 0);
+    }
+
+    return christmas;
+}
+
+function update() {
+    const christmas = getNextChristmas();
+    const remaining = Math.max(0, christmas.getTime() - Date.now());
+
+    const eggs = Math.floor(remaining / eggDuration);
+
+    document.getElementById("counter").textContent =
+        eggs.toLocaleString("en-US");
+}
+
+update();
+setInterval(update, 50);
